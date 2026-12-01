@@ -7,38 +7,26 @@ class OewaUploadvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'upload',
-          state: 'cancelled',
-        );
+  }) : super(identifier: 'upload', state: 'cancelled');
 
   OewaUploadvent.start({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'upload',
-          state: 'start',
-        );
+  }) : super(identifier: 'upload', state: 'start');
 
   OewaUploadvent.succeeded({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'upload',
-          state: 'succeeded',
-        );
+  }) : super(identifier: 'upload', state: 'succeeded');
 
   OewaUploadvent.failed({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'upload',
-          state: 'failed',
-        );
+  }) : super(identifier: 'upload', state: 'failed');
 }

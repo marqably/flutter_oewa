@@ -20,13 +20,20 @@ There is an [example Flutter app inside the example directory](./example/). In t
 
 ## Getting Started
 
-You use the package after adding the following to your pubspec.yaml file:
+Add the package to your pubspec.yaml file:
 
 ```yaml
-  # before publishing fix this: add final package name
-  flutter_oewa:
-    path: ../packages/flutter_oewa
+dependencies:
+  flutter_oewa: ^1.1.0
 ```
+
+### Requirements
+
+* Flutter 3.44 or newer
+* Android `minSdk` 24 or higher
+* iOS 13.0 or higher. The plugin works with both CocoaPods and Swift Package Manager.
+
+The OEWA Android and iOS SDKs are bundled with the plugin, so your app needs no extra repositories or build settings.
 
 ### General concept
 
@@ -44,7 +51,7 @@ Before you are able to send an event, you have to initialize a session.
 You can do this is in a global position (`main.dart` or a wrapper widget around your app) by calling `initIOLSession`.
 
 ```dart
-import 'flutter_oewa/flutter_oewa.dart';
+import 'package:flutter_oewa/flutter_oewa.dart';
 
 ...
 
@@ -72,7 +79,7 @@ You always have to pass a `OewaEvent` to this method.
 You can do so by creating a custom `OewaEvent` or (and this is highly recommended) by using one of the predefined event classes. (see [Predefined Events](#predefined-events) )
 
 ```dart
-import 'flutter_oewa/flutter_oewa.dart';
+import 'package:flutter_oewa/flutter_oewa.dart';
 
 ...
 
@@ -159,9 +166,10 @@ Oewa.logEvent(
 
 While you are developing you can use the debugMode to get detailed logging from the library.
 You can either enable it when initializing the session or using `setDebugModeEnabled`. (default is disabled)
+Debug mode only works in debug builds. Profile and release builds ignore it.
 
 ```dart
-import 'flutter_oewa/flutter_oewa.dart';
+import 'package:flutter_oewa/flutter_oewa.dart';
 
 ...
 
@@ -176,7 +184,7 @@ Events are batched and sent async by default automatically. So usually you don't
 Sometimes you might want to force all tracked events to be transfered immediately. You can do that using `sendLoggedEvents`.
 
 ```dart
-import 'flutter_oewa/flutter_oewa.dart';
+import 'package:flutter_oewa/flutter_oewa.dart';
 
 ...
 
@@ -189,7 +197,7 @@ The active IOLib session can be terminated explicitly. This facilitates an opt-o
 You can do that using `terminateSession`.
 
 ```dart
-import 'flutter_oewa/flutter_oewa.dart';
+import 'package:flutter_oewa/flutter_oewa.dart';
 
 ...initIOLSession
 
@@ -201,7 +209,7 @@ Oewa.terminateSession();
 If the active session of the IOLib was terminated explicitly, it can be re-started at any time with `startSession(String offerIdentifier)`. Re-initialisation is not necessary.
 
 ```dart
-import 'flutter_oewa/flutter_oewa.dart';
+import 'package:flutter_oewa/flutter_oewa.dart';
 
 ...
 

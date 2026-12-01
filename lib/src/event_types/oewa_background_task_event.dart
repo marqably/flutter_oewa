@@ -7,18 +7,12 @@ class OewaBackgroundTaskEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'backgroundTask',
-          state: 'start',
-        );
+  }) : super(identifier: 'backgroundTask', state: 'start');
 
   OewaBackgroundTaskEvent.end({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'backgroundTask',
-          state: 'end',
-        );
+  }) : super(identifier: 'backgroundTask', state: 'end');
 }

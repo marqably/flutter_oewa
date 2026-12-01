@@ -7,38 +7,26 @@ class OewaDataEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'data',
-          state: 'cancelled',
-        );
+  }) : super(identifier: 'data', state: 'cancelled');
 
   OewaDataEvent.refresh({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'data',
-          state: 'refresh',
-        );
+  }) : super(identifier: 'data', state: 'refresh');
 
   OewaDataEvent.succeeded({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'data',
-          state: 'succeeded',
-        );
+  }) : super(identifier: 'data', state: 'succeeded');
 
   OewaDataEvent.failed({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'data',
-          state: 'failed',
-        );
+  }) : super(identifier: 'data', state: 'failed');
 }

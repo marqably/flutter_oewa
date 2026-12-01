@@ -43,127 +43,130 @@ import de.infonline.lib.IOLViewEvent.IOLViewEventType
  */
 object EventHelper {
     /**
-     * Takes a combined identifier + state string (separated by ".") and returns the corresponding IOLEvent instance
+     * Takes a combined identifier + state string (separated by ".") and returns the corresponding IOLEvent instance.
      */
     fun getIOLEventFromString(
         eventname: String,
         category: String?,
         comment: String?,
-        customParams: Map<String?, String?>?
+        customParams: Map<String?, String?>?,
     ): IOLEvent? {
-        val eventSplit = eventname.split("\\.".toRegex(), limit = 2).toTypedArray()
+        val eventSplit = eventname.split('.', limit = 2)
+        if (eventSplit.size < 2) {
+            Log.e("OEWA EventHelper", "invalid event name format (expected '<identifier>.<state>'): $eventname")
+            return null
+        }
         val eventIdentifier = eventSplit[0]
         val eventState = eventSplit[1]
 
-        when(eventIdentifier) {
+        when (eventIdentifier) {
             IOLAdvertisementEvent.eventIdentifier ->
-                for (type in IOLAdvertisementEventType.values()) {
+                for (type in IOLAdvertisementEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLAdvertisementEvent(type, category, comment, customParams)
                     }
                 }
             IOLAudioEvent.eventIdentifier ->
-                for (type in IOLAudioEventType.values()) {
+                for (type in IOLAudioEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLAudioEvent(type, category, comment, customParams)
                     }
                 }
             IOLBackgroundTaskEvent.eventIdentifier ->
-                for (type in IOLBackgroundTaskEventType.values()) {
+                for (type in IOLBackgroundTaskEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLBackgroundTaskEvent(type, category, comment, customParams)
                     }
                 }
             IOLDataEvent.eventIdentifier ->
-                for (type in IOLDataEventType.values()) {
+                for (type in IOLDataEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLDataEvent(type, category, comment, customParams)
                     }
                 }
             IOLDeviceOrientationEvent.eventIdentifier ->
-                for (type in IOLDeviceOrientationEventType.values()) {
+                for (type in IOLDeviceOrientationEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLDeviceOrientationEvent(type, category, comment, customParams)
                     }
                 }
             IOLDocumentEvent.eventIdentifier ->
-                for (type in IOLDocumentEventType.values()) {
+                for (type in IOLDocumentEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLDocumentEvent(type, category, comment, customParams)
                     }
                 }
             IOLDownloadEvent.eventIdentifier ->
-                for (type in IOLDownloadEventType.values()) {
+                for (type in IOLDownloadEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLDownloadEvent(type, category, comment, customParams)
                     }
                 }
             IOLGameEvent.eventIdentifier ->
-                for (type in IOLGameEventType.values()) {
+                for (type in IOLGameEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLGameEvent(type, category, comment, customParams)
                     }
                 }
             IOLGestureEvent.eventIdentifier ->
-                for (type in IOLGestureEventType.values()) {
+                for (type in IOLGestureEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLGestureEvent(type, category, comment, customParams)
                     }
                 }
             IOLHardwareButtonEvent.eventIdentifier ->
-                for (type in IOLHardwareButtonEventType.values()) {
+                for (type in IOLHardwareButtonEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLHardwareButtonEvent(type, category, comment, customParams)
                     }
                 }
             IOLIAPEvent.eventIdentifier ->
-                for (type in IOLIAPEventType.values()) {
+                for (type in IOLIAPEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLIAPEvent(type, category, comment, customParams)
                     }
                 }
             IOLLoginEvent.eventIdentifier ->
-                for (type in IOLLoginEventType.values()) {
+                for (type in IOLLoginEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLLoginEvent(type, category, comment, customParams)
                     }
                 }
             IOLOpenAppEvent.eventIdentifier ->
-                for (type in IOLOpenAppEventType.values()) {
+                for (type in IOLOpenAppEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLOpenAppEvent(type, category, comment, customParams)
                     }
                 }
             IOLPushEvent.eventIdentifier ->
-                for (type in IOLPushEventType.values()) {
+                for (type in IOLPushEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLPushEvent(type, category, comment, customParams)
                     }
                 }
             IOLUploadEvent.eventIdentifier ->
-                for (type in IOLUploadEventType.values()) {
+                for (type in IOLUploadEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLUploadEvent(type, category, comment, customParams)
                     }
                 }
             IOLViewEvent.eventIdentifier ->
-                for (type in IOLViewEventType.values()) {
+                for (type in IOLViewEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLViewEvent(type, category, comment, customParams)
                     }
                 }
             IOLVideoEvent.eventIdentifier ->
-                for (type in IOLVideoEventType.values()) {
+                for (type in IOLVideoEventType.entries) {
                     if (type.state.equals(eventState, ignoreCase = true)) {
                         return IOLVideoEvent(type, category, comment, customParams)
                     }
                 }
             IOLCustomEvent.eventIdentifier ->
                 return IOLCustomEvent(eventState, category, comment, customParams)
-            
-            else -> {
+
+            else ->
                 return IOLCustomEvent(eventState, category, comment, customParams)
-            }
         }
 
         Log.e("OEWA EventHelper", "unknown state for identifier: $eventname")

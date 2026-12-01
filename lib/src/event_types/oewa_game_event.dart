@@ -7,68 +7,47 @@ class OewaGameEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'action',
-        );
+  }) : super(identifier: 'game', state: 'action');
 
   OewaGameEvent.start({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'start',
-        );
+  }) : super(identifier: 'game', state: 'start');
 
   OewaGameEvent.finished({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'finished',
-        );
+  }) : super(identifier: 'game', state: 'finished');
 
   OewaGameEvent.won({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'won',
-        );
+  }) : super(identifier: 'game', state: 'won');
 
   OewaGameEvent.lost({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'lost',
-        );
+  }) : super(identifier: 'game', state: 'lost');
 
   OewaGameEvent.highscore({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'highscore',
-        );
+  }) : super(identifier: 'game', state: 'highscore');
 
   OewaGameEvent.achievement({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'game',
-          state: 'achievement',
-        );
+  }) : super(identifier: 'game', state: 'achievement');
 }

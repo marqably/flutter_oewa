@@ -11,8 +11,10 @@ class MethodChannelFlutterOewa extends FlutterOewaPlatform {
   final methodChannel = const MethodChannel('flutter_oewa');
 
   @override
-  Future<String?> initIOLSession(String offerIdentifier,
-      [bool debugMode = false]) {
+  Future<String?> initIOLSession(
+    String offerIdentifier, [
+    bool debugMode = false,
+  ]) {
     var map = <dynamic, dynamic>{
       'offerIdentifier': offerIdentifier,
       'debugMode': debugMode,
@@ -23,9 +25,7 @@ class MethodChannelFlutterOewa extends FlutterOewaPlatform {
 
   @override
   Future<String?> startSession(String? offerIdentifier) {
-    var map = <dynamic, dynamic>{
-      'offerIdentifier': offerIdentifier,
-    };
+    var map = <dynamic, dynamic>{'offerIdentifier': offerIdentifier};
 
     return methodChannel.invokeMethod<String>('startSession', map);
   }
@@ -42,9 +42,7 @@ class MethodChannelFlutterOewa extends FlutterOewaPlatform {
 
   @override
   Future<String?> setDebugModeEnabled(bool enable) {
-    var map = <dynamic, dynamic>{
-      'enable': enable,
-    };
+    var map = <dynamic, dynamic>{'enable': enable};
     return methodChannel.invokeMethod<String>('setDebugModeEnabled', map);
   }
 

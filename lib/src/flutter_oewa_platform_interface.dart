@@ -25,8 +25,10 @@ abstract class FlutterOewaPlatform extends PlatformInterface {
   }
 
   /// Opens a new session, that can be used to track events using [logEvent] later on.
-  Future<String?> initIOLSession(String offerIdentifier,
-      [bool debugMode = false]) {
+  Future<String?> initIOLSession(
+    String offerIdentifier, [
+    bool debugMode = false,
+  ]) {
     throw UnimplementedError('initIOLSession() has not been implemented.');
   }
 

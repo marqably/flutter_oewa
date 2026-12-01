@@ -7,78 +7,54 @@ class OewaAudioEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'play',
-        );
+  }) : super(identifier: 'audio', state: 'play');
 
   OewaAudioEvent.pause({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'pause',
-        );
+  }) : super(identifier: 'audio', state: 'pause');
 
   OewaAudioEvent.stop({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'stop',
-        );
+  }) : super(identifier: 'audio', state: 'stop');
 
   OewaAudioEvent.next({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'next',
-        );
+  }) : super(identifier: 'audio', state: 'next');
 
   OewaAudioEvent.previous({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'previous',
-        );
+  }) : super(identifier: 'audio', state: 'previous');
 
   OewaAudioEvent.replay({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'replay',
-        );
+  }) : super(identifier: 'audio', state: 'replay');
 
   OewaAudioEvent.seekBack({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'seekBack',
-        );
+  }) : super(identifier: 'audio', state: 'seekBack');
 
   OewaAudioEvent.seekForward({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'audio',
-          state: 'seekForward',
-        );
+  }) : super(identifier: 'audio', state: 'seekForward');
 }

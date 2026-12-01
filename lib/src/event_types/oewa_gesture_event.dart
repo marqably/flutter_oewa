@@ -7,8 +7,5 @@ class OewaGestureEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'gesture',
-          state: 'shake',
-        );
+  }) : super(identifier: 'gesture', state: 'shake');
 }

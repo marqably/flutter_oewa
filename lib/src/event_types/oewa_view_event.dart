@@ -9,10 +9,7 @@ class OewaViewEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'view',
-          state: 'appeared',
-        );
+  }) : super(identifier: 'view', state: 'appeared');
 
   /// Creates an event that tracks refershing of a view.
   OewaViewEvent.refreshed({
@@ -20,10 +17,7 @@ class OewaViewEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'view',
-          state: 'refreshed',
-        );
+  }) : super(identifier: 'view', state: 'refreshed');
 
   /// Creates an event that tracks disappearance of a view.
   OewaViewEvent.disappeared({
@@ -31,8 +25,5 @@ class OewaViewEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'view',
-          state: 'disappeared',
-        );
+  }) : super(identifier: 'view', state: 'disappeared');
 }

@@ -7,8 +7,5 @@ class OewaDeviceOrientationEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'deviceOrientation',
-          state: 'changed',
-        );
+  }) : super(identifier: 'deviceOrientation', state: 'changed');
 }
