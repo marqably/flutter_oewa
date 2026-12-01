@@ -7,18 +7,12 @@ class OewaOpenAppEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'openApp',
-          state: 'maps',
-        );
+  }) : super(identifier: 'openApp', state: 'maps');
 
   OewaOpenAppEvent.other({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'openApp',
-          state: 'other',
-        );
+  }) : super(identifier: 'openApp', state: 'other');
 }

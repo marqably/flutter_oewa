@@ -7,28 +7,19 @@ class OewaLoginEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'login',
-          state: 'succeeded',
-        );
+  }) : super(identifier: 'login', state: 'succeeded');
 
   OewaLoginEvent.failed({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'login',
-          state: 'failed',
-        );
+  }) : super(identifier: 'login', state: 'failed');
 
   OewaLoginEvent.logout({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'login',
-          state: 'logout',
-        );
+  }) : super(identifier: 'login', state: 'logout');
 }

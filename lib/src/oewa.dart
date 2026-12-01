@@ -1,11 +1,20 @@
 import 'event_types/oewa_event.dart';
 import 'flutter_oewa_platform_interface.dart';
+
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String optOutSharedPrefKey = 'oewa_opted_out_status';
 const String sessionDetailsSharedPrefKey = 'oewa_session_details';
 
 class Oewa {
+  /// Whether the native SDK debug mode may be enabled.
+  ///
+  /// Defaults to [kDebugMode], so profile and release builds never enable
+  /// SDK debug logging, even if `debugMode: true` is passed.
+  @visibleForTesting
+  static bool debugModeAllowed = kDebugMode;
+
   /// Opens a new session, that can be used to track events using [logEvent] later on.
   ///
   /// If you are developing [debugMode] will help you by providing logs about the events that are being sent.
@@ -35,8 +44,10 @@ class Oewa {
       }
     }
 
-    final res = await FlutterOewaPlatform.instance
-        .initIOLSession(offerIdentifier, debugMode);
+    final res = await FlutterOewaPlatform.instance.initIOLSession(
+      offerIdentifier,
+      debugMode && debugModeAllowed,
+    );
     return res == 'true';
   }
 
@@ -46,8 +57,9 @@ class Oewa {
       return false;
     }
 
-    final res =
-        await FlutterOewaPlatform.instance.startSession(offerIdentifier);
+    final res = await FlutterOewaPlatform.instance.startSession(
+      offerIdentifier,
+    );
 
     return res == 'true';
   }
@@ -65,8 +77,12 @@ class Oewa {
   }
 
   /// The measurement library can be put into debug mode. Various outputs in the log flow are generated here (errors, warnings, information, events and requests).
+  ///
+  /// Debug mode is only enabled in debug builds; in profile and release builds `enable` is ignored and debug mode is turned off.
   static Future<bool> setDebugModeEnabled(bool enable) async {
-    final res = await FlutterOewaPlatform.instance.setDebugModeEnabled(enable);
+    final res = await FlutterOewaPlatform.instance.setDebugModeEnabled(
+      enable && debugModeAllowed,
+    );
     return res == 'true';
   }
 

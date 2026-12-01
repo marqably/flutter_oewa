@@ -7,8 +7,5 @@ class OewaHardwareButtonEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'hardwareButton',
-          state: 'pushed',
-        );
+  }) : super(identifier: 'hardwareButton', state: 'pushed');
 }

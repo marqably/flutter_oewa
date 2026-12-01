@@ -7,38 +7,26 @@ class OewaDownloadEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'download',
-          state: 'cancelled',
-        );
+  }) : super(identifier: 'download', state: 'cancelled');
 
   OewaDownloadEvent.start({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'download',
-          state: 'start',
-        );
+  }) : super(identifier: 'download', state: 'start');
 
   OewaDownloadEvent.succeeded({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'download',
-          state: 'succeeded',
-        );
+  }) : super(identifier: 'download', state: 'succeeded');
 
   OewaDownloadEvent.failed({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'download',
-          state: 'failed',
-        );
+  }) : super(identifier: 'download', state: 'failed');
 }

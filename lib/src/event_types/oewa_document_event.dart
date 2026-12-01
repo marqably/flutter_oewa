@@ -7,28 +7,19 @@ class OewaDocumentEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'document',
-          state: 'open',
-        );
+  }) : super(identifier: 'document', state: 'open');
 
   OewaDocumentEvent.edit({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'document',
-          state: 'edit',
-        );
+  }) : super(identifier: 'document', state: 'edit');
 
   OewaDocumentEvent.close({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'document',
-          state: 'close',
-        );
+  }) : super(identifier: 'document', state: 'close');
 }

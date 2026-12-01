@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_oewa/flutter_oewa.dart';
 
 class TrackingButtons extends StatelessWidget {
@@ -11,9 +11,7 @@ class TrackingButtons extends StatelessWidget {
         // Log a page view
         OutlinedButton(
           onPressed: () {
-            Oewa.logEvent(
-              OewaAdvertisementEvent.open(category: 'article'),
-            );
+            Oewa.logEvent(OewaViewEvent.appeared(category: 'article'));
           },
           child: const Text('Track View'),
         ),
@@ -24,9 +22,7 @@ class TrackingButtons extends StatelessWidget {
               OewaDataEvent.refresh(
                 category: 'newsstream',
                 comment: 'Test comment',
-                customParams: {
-                  'test': 'test',
-                },
+                customParams: {'test': 'test'},
               ),
             );
           },
@@ -35,11 +31,7 @@ class TrackingButtons extends StatelessWidget {
         // Log a video event
         OutlinedButton(
           onPressed: () {
-            Oewa.logEvent(
-              OewaVideoEvent.play(
-                category: 'news_tv',
-              ),
-            );
+            Oewa.logEvent(OewaVideoEvent.play(category: 'news_tv'));
           },
           child: const Text('Track Video Event'),
         ),

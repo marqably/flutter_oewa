@@ -7,8 +7,5 @@ class OewaPushvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'push',
-          state: 'received',
-        );
+  }) : super(identifier: 'push', state: 'received');
 }

@@ -7,18 +7,12 @@ class OewaAdvertisementEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'advertisement',
-          state: 'open',
-        );
+  }) : super(identifier: 'advertisement', state: 'open');
 
   OewaAdvertisementEvent.close({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'advertisement',
-          state: 'close',
-        );
+  }) : super(identifier: 'advertisement', state: 'close');
 }

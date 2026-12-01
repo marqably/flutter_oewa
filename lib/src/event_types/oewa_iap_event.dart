@@ -7,28 +7,19 @@ class OewaIAPEvent extends OewaEvent {
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'iap',
-          state: 'started',
-        );
+  }) : super(identifier: 'iap', state: 'started');
 
   OewaIAPEvent.finished({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'iap',
-          state: 'finished',
-        );
+  }) : super(identifier: 'iap', state: 'finished');
 
   OewaIAPEvent.cancelled({
     super.category,
     super.comment,
     super.customParams,
     Map<String, String>? predefinedParams,
-  }) : super(
-          identifier: 'iap',
-          state: 'cancelled',
-        );
+  }) : super(identifier: 'iap', state: 'cancelled');
 }
