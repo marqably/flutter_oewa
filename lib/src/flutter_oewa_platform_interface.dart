@@ -57,4 +57,28 @@ abstract class FlutterOewaPlatform extends PlatformInterface {
   Future<String?> logEvent(OewaEvent event) {
     throw UnimplementedError('logEvent() has not been implemented.');
   }
+
+  /// Starts the session of the consent-free SDK. It runs next to the consent-based session.
+  Future<String?> initConsentFreeSession(
+    String offerIdentifier,
+    String baseUrl,
+  ) {
+    throw UnimplementedError(
+      'initConsentFreeSession() has not been implemented.',
+    );
+  }
+
+  /// Terminates the session of the consent-free SDK.
+  Future<String?> terminateConsentFreeSession() {
+    throw UnimplementedError(
+      'terminateConsentFreeSession() has not been implemented.',
+    );
+  }
+
+  /// Sends the category and comment of [event] to the consent-free SDK as a page view.
+  Future<String?> logConsentFreePageView(OewaEvent event) {
+    throw UnimplementedError(
+      'logConsentFreePageView() has not been implemented.',
+    );
+  }
 }

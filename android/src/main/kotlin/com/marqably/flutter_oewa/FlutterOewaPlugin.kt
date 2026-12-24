@@ -7,6 +7,11 @@ import de.infonline.lib.IOLEvent
 import de.infonline.lib.IOLSession
 import de.infonline.lib.IOLSessionPrivacySetting
 import de.infonline.lib.IOLSessionType
+import de.infonline.lib.iomb.IOLDebug
+import de.infonline.lib.iomb.IOLViewEvent as ConsentFreeViewEvent // Both SDKs have an IOLViewEvent.
+import de.infonline.lib.iomb.IOMB
+import de.infonline.lib.iomb.measurements.Measurement
+import de.infonline.lib.iomb.measurements.iombat.IOMBATSetup
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
@@ -19,15 +24,37 @@ class FlutterOewaPlugin internal constructor(
   private val sessionProvider: () -> IOLSession,
   private val setDebugModeEnabledHandler: (Boolean) -> Unit,
   private val isDebugBuild: Boolean,
+  /** Starts the session and returns the function that logs a page view (category, comment) to it. */
+  private val startConsentFreeSession: (
+    offerIdentifier: String,
+    baseUrl: String,
+  ) -> (String?, String?) -> Unit,
+  private val terminateConsentFreeSession: () -> Unit,
 ) : FlutterPlugin, MethodCallHandler {
   constructor() : this(
     sessionProvider = { IOLSession.getSessionForType(IOLSessionType.OEWA) },
-    setDebugModeEnabledHandler = { enable -> IOLSession.setDebugModeEnabled(enable) },
+    setDebugModeEnabledHandler = { enable ->
+      IOLSession.setDebugModeEnabled(enable)
+      IOLDebug.debugMode = enable
+    },
     isDebugBuild = BuildConfig.DEBUG,
+    startConsentFreeSession = { offerIdentifier, baseUrl ->
+      // Keep the argument names: swapped values compile, but the SDK then silently sends nothing.
+      val measurement = IOMB.createBlocking(
+        IOMBATSetup(baseUrl = baseUrl, offerIdentifier = offerIdentifier),
+      );
+      { category, comment ->
+        measurement.logEvent(
+          ConsentFreeViewEvent(ConsentFreeViewEvent.IOLViewEventType.Appeared, category, comment),
+        )
+      }
+    },
+    terminateConsentFreeSession = { IOMB.deleteBlocking(Measurement.Type.IOMB_AT) },
   )
 
   private lateinit var channel: MethodChannel
   private lateinit var applicationContext: Context
+  private var logConsentFreePageView: ((String?, String?) -> Unit)? = null
 
   override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
     attach(flutterPluginBinding.applicationContext, flutterPluginBinding.binaryMessenger)
@@ -91,6 +118,35 @@ class FlutterOewaPlugin internal constructor(
             null,
           )
         }
+      }
+
+      "initConsentFreeSession" -> {
+        val offerIdentifier = call.argument<String>("offerIdentifier")
+        val baseUrl = call.argument<String>("baseUrl")
+
+        if (offerIdentifier != null && baseUrl != null) {
+          logConsentFreePageView = startConsentFreeSession(offerIdentifier, baseUrl)
+          result.success("true")
+        } else {
+          Log.e(TAG, "Missing 'offerIdentifier' or 'baseUrl' argument.")
+          result.error(
+            ERROR_INVALID_ARGUMENTS,
+            "Missing 'offerIdentifier' or 'baseUrl' argument.",
+            null,
+          )
+        }
+      }
+
+      "terminateConsentFreeSession" -> {
+        logConsentFreePageView = null
+        terminateConsentFreeSession()
+        result.success("true")
+      }
+
+      "logConsentFreePageView" -> {
+        val log = logConsentFreePageView
+        log?.invoke(call.argument<String>("category"), call.argument<String>("comment"))
+        result.success(if (log != null) "true" else "")
       }
 
       else -> {

@@ -58,4 +58,32 @@ class MethodChannelFlutterOewa extends FlutterOewaPlatform {
 
     return methodChannel.invokeMethod<String>('logEvent', map);
   }
+
+  @override
+  Future<String?> initConsentFreeSession(
+    String offerIdentifier,
+    String baseUrl,
+  ) {
+    var map = <dynamic, dynamic>{
+      'offerIdentifier': offerIdentifier,
+      'baseUrl': baseUrl,
+    };
+
+    return methodChannel.invokeMethod<String>('initConsentFreeSession', map);
+  }
+
+  @override
+  Future<String?> terminateConsentFreeSession() {
+    return methodChannel.invokeMethod<String>('terminateConsentFreeSession');
+  }
+
+  @override
+  Future<String?> logConsentFreePageView(OewaEvent event) {
+    var map = <dynamic, dynamic>{
+      'category': event.category,
+      'comment': event.comment,
+    };
+
+    return methodChannel.invokeMethod<String>('logConsentFreePageView', map);
+  }
 }

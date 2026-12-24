@@ -137,4 +137,36 @@ void main() {
       ),
     ]);
   });
+
+  test('consent-free methods', () async {
+    final event = OewaViewEvent.appeared(
+      category: 'article',
+      comment: 'home_screen',
+      customParams: <String, String>{'articleId': '42'},
+    );
+
+    expect(
+      await platform.initConsentFreeSession('test', 'https://data.example.com'),
+      'true',
+    );
+    expect(await platform.logConsentFreePageView(event), 'true');
+    expect(await platform.terminateConsentFreeSession(), 'true');
+    expect(log, <Matcher>[
+      isMethodCall(
+        'initConsentFreeSession',
+        arguments: <String, Object?>{
+          'offerIdentifier': 'test',
+          'baseUrl': 'https://data.example.com',
+        },
+      ),
+      isMethodCall(
+        'logConsentFreePageView',
+        arguments: <String, Object?>{
+          'category': 'article',
+          'comment': 'home_screen',
+        },
+      ),
+      isMethodCall('terminateConsentFreeSession', arguments: null),
+    ]);
+  });
 }

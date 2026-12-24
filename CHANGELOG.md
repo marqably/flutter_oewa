@@ -47,3 +47,10 @@
 * iOS: add Swift Package Manager support and a privacy manifest. Apple Silicon simulator builds work without excluding `arm64`.
 * SDK debug logging is only turned on when you ask for it, and only in debug builds. Android used to enable it in every build.
 * Missing method-channel arguments now throw a `PlatformException` instead of crashing on iOS or never returning on Android.
+
+## 1.2.0
+
+* Add OEWA's consent-free measurement (IOMb SDK: iOS 1.2.0, Android 1.1.2). Start it with `Oewa.initConsentFreeSession` and stop it with `Oewa.terminateConsentFreeSession`. While it runs, `Oewa.logEvent` also sends every `OewaViewEvent.appeared` to it, even if the user opted out of the consent-based tracking. Apps that don't start it send no extra data.
+* Every app now contains the second SDK, even if it isn't used. If your app already includes IOMb itself, remove your own copy.
+* Android: the new SDK adds a small start-up `ContentProvider` and more dependencies, such as RxJava, OkHttp, Retrofit and Moshi. To use it with a `minSdk` below 26, enable core library desugaring in your app.
+* iOS: the SDK's privacy manifest declares collected data. Check your App Store privacy details.

@@ -1,0 +1,4 @@
+framework module IOMbLibrary {
+  header "IOMbLibrary-Swift.h"
+  requires objc
+}

@@ -1,5 +1,6 @@
 import Flutter
 import INFOnlineLibrary
+import IOMbLibrary
 import UIKit
 import XCTest
 
@@ -129,6 +130,50 @@ class RunnerTests: XCTestCase {
     let error = invoke(plugin, method: "logEvent", arguments: ["identifier": "view"]) as? FlutterError
     XCTAssertNotNil(error)
     XCTAssertEqual(error?.code, "INVALID_ARGUMENTS")
+  }
+
+  func testConsentFreeSessionLifecycle() {
+    let plugin = FlutterOewaPlugin()
+    XCTAssertEqual(invoke(plugin, method: "terminateConsentFreeSession") as? String, "true")
+
+    let initResult = invoke(
+      plugin,
+      method: "initConsentFreeSession",
+      // Nothing listens there, so the test sends no data to OEWA.
+      arguments: ["offerIdentifier": "test_offer", "baseUrl": "http://127.0.0.1:9"]
+    )
+    XCTAssertEqual(initResult as? String, "true")
+    XCTAssertEqual(IOMBSession.defaultSession(for: .iomb_at).offerIdentifier, "test_offer")
+    XCTAssertTrue(IOMBSession.defaultSession(for: .iomb_at).isActive)
+
+    let logResult = invoke(
+      plugin,
+      method: "logConsentFreePageView",
+      arguments: ["category": "article", "comment": NSNull()]
+    )
+    XCTAssertEqual(logResult as? String, "true")
+
+    XCTAssertEqual(invoke(plugin, method: "terminateConsentFreeSession") as? String, "true")
+    XCTAssertFalse(IOMBSession.defaultSession(for: .iomb_at).isActive)
+  }
+
+  func testMissingConsentFreeArgumentsReturnError() {
+    let plugin = FlutterOewaPlugin()
+    for arguments in [["offerIdentifier": "test_offer"], ["baseUrl": "http://127.0.0.1:9"]] {
+      let error = invoke(plugin, method: "initConsentFreeSession", arguments: arguments)
+      XCTAssertEqual((error as? FlutterError)?.code, "INVALID_ARGUMENTS")
+    }
+  }
+
+  func testDebugModeSwitchesBothSdks() {
+    let plugin = FlutterOewaPlugin()
+    _ = invoke(plugin, method: "setDebugModeEnabled", arguments: ["enable": true])
+    XCTAssertEqual(IOLLogging.debugLogLevel(), .trace)
+    XCTAssertEqual(IOMBLogging.debugLogLevel(), .trace)
+
+    _ = invoke(plugin, method: "setDebugModeEnabled", arguments: ["enable": false])
+    XCTAssertEqual(IOLLogging.debugLogLevel(), .off)
+    XCTAssertEqual(IOMBLogging.debugLogLevel(), .off)
   }
 
   func testUnknownMethodReturnsNotImplemented() {

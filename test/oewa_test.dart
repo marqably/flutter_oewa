@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_oewa/flutter_oewa.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -38,8 +41,38 @@ class MockFlutterOewaPlatformPositive
     return Future.value('true');
   }
 
+  final List<OewaEvent> loggedEvents = [];
+
   @override
-  Future<String?> logEvent(OewaEvent event) => Future.value('true');
+  Future<String?> logEvent(OewaEvent event) {
+    loggedEvents.add(event);
+    return Future.value('true');
+  }
+
+  /// Every call that reached the consent-free SDK, in order.
+  final List<String> consentFreeCalls = [];
+  Future<String?>? consentFreePageViewResult;
+
+  @override
+  Future<String?> initConsentFreeSession(
+    String offerIdentifier,
+    String baseUrl,
+  ) {
+    consentFreeCalls.add('init $offerIdentifier $baseUrl');
+    return Future.value('true');
+  }
+
+  @override
+  Future<String?> terminateConsentFreeSession() {
+    consentFreeCalls.add('terminate');
+    return Future.value('true');
+  }
+
+  @override
+  Future<String?> logConsentFreePageView(OewaEvent event) {
+    consentFreeCalls.add('page view ${event.category}');
+    return consentFreePageViewResult ?? Future.value('true');
+  }
 }
 
 class MockFlutterOewaPlatformNegative
@@ -66,6 +99,19 @@ class MockFlutterOewaPlatformNegative
 
   @override
   Future<String?> logEvent(OewaEvent event) => Future.value('false');
+
+  @override
+  Future<String?> initConsentFreeSession(
+    String offerIdentifier,
+    String baseUrl,
+  ) => Future.value('false');
+
+  @override
+  Future<String?> terminateConsentFreeSession() => Future.value('false');
+
+  @override
+  Future<String?> logConsentFreePageView(OewaEvent event) =>
+      Future.value('false');
 }
 
 void main() {
@@ -328,6 +374,125 @@ void main() {
         );
       },
     );
+  });
+
+  group('Consent-free session', () {
+    const baseUrl = 'https://data.example.com';
+    late MockFlutterOewaPlatformPositive fakePlatform;
+
+    setUp(() {
+      fakePlatform = MockFlutterOewaPlatformPositive();
+      FlutterOewaPlatform.instance = fakePlatform;
+    });
+
+    // The active session is remembered statically, so reset it between tests.
+    tearDown(() async {
+      FlutterOewaPlatform.instance = MockFlutterOewaPlatformPositive();
+      await Oewa.terminateConsentFreeSession();
+    });
+
+    Future<void> startSession() async {
+      expect(await Oewa.initConsentFreeSession('test', baseUrl: baseUrl), true);
+      expect(fakePlatform.consentFreeCalls, ['init test $baseUrl']);
+      fakePlatform.consentFreeCalls.clear();
+    }
+
+    test('opted in: a page view reaches both SDKs', () async {
+      await startSession();
+
+      expect(
+        await Oewa.logEvent(OewaViewEvent.appeared(category: 'article')),
+        true,
+      );
+      expect(fakePlatform.consentFreeCalls, ['page view article']);
+      expect(fakePlatform.loggedEvents.single.category, 'article');
+    });
+
+    test('opted out: a page view reaches only the consent-free SDK', () async {
+      await startSession();
+      await Oewa.optOut();
+
+      expect(
+        await Oewa.logEvent(OewaViewEvent.appeared(category: 'article')),
+        false,
+      );
+      expect(fakePlatform.consentFreeCalls, ['page view article']);
+      expect(fakePlatform.loggedEvents, isEmpty);
+    });
+
+    test('other events reach only the consent-based SDK', () async {
+      await startSession();
+
+      await Oewa.logEvent(OewaViewEvent.refreshed(category: 'article'));
+      await Oewa.logEvent(OewaVideoEvent.play(category: 'article'));
+
+      expect(fakePlatform.consentFreeCalls, isEmpty);
+      expect(fakePlatform.loggedEvents, hasLength(2));
+    });
+
+    test('nothing extra is sent without a session', () async {
+      await Oewa.logEvent(OewaViewEvent.appeared());
+
+      expect(fakePlatform.consentFreeCalls, isEmpty);
+      expect(fakePlatform.loggedEvents, hasLength(1));
+    });
+
+    test('nothing extra is sent if the session did not start', () async {
+      FlutterOewaPlatform.instance = MockFlutterOewaPlatformNegative();
+      expect(
+        await Oewa.initConsentFreeSession('test', baseUrl: baseUrl),
+        false,
+      );
+
+      FlutterOewaPlatform.instance = fakePlatform;
+      await Oewa.logEvent(OewaViewEvent.appeared());
+      expect(fakePlatform.consentFreeCalls, isEmpty);
+    });
+
+    test('terminate stops it and leaves the consent-based SDK alone', () async {
+      await startSession();
+
+      expect(await Oewa.terminateConsentFreeSession(), true);
+      expect(await Oewa.logEvent(OewaViewEvent.appeared()), true);
+
+      expect(fakePlatform.consentFreeCalls, ['terminate']);
+      expect(fakePlatform.loggedEvents, hasLength(1));
+    });
+
+    test('a failing consent-free SDK does not stop the event', () async {
+      await startSession();
+      fakePlatform.consentFreePageViewResult = Future.error(
+        PlatformException(code: 'error'),
+      );
+
+      expect(await Oewa.logEvent(OewaViewEvent.appeared()), true);
+      expect(fakePlatform.loggedEvents, hasLength(1));
+    });
+
+    test('a slow consent-free SDK does not delay the event', () async {
+      await startSession();
+      fakePlatform.consentFreePageViewResult = Completer<String?>().future;
+
+      final logged = Oewa.logEvent(OewaViewEvent.appeared());
+      expect(await logged.timeout(const Duration(seconds: 1)), true);
+      expect(fakePlatform.loggedEvents, hasLength(1));
+    });
+
+    test('rejects a base URL that is not an http(s) URL', () async {
+      for (final invalid in [
+        '',
+        'data.example.com',
+        'ftp://x.at',
+        'https://',
+      ]) {
+        await expectLater(
+          Oewa.initConsentFreeSession('test', baseUrl: invalid),
+          throwsArgumentError,
+          reason: '"$invalid"',
+        );
+      }
+      expect(fakePlatform.consentFreeCalls, isEmpty);
+    });
   });
 
   group('Debug mode gating', () {

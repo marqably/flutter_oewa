@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'event_types/oewa_event.dart';
 import 'flutter_oewa_platform_interface.dart';
 
@@ -14,6 +16,8 @@ class Oewa {
   /// SDK debug logging, even if `debugMode: true` is passed.
   @visibleForTesting
   static bool debugModeAllowed = kDebugMode;
+
+  static bool _consentFreeSessionActive = false;
 
   /// Opens a new session, that can be used to track events using [logEvent] later on.
   ///
@@ -64,6 +68,40 @@ class Oewa {
     return res == 'true';
   }
 
+  /// Starts the session of OEWA's consent-free SDK, which runs next to the consent-based one.
+  ///
+  /// From then on [logEvent] also sends every [OewaViewEvent.appeared] to the consent-free SDK, even if the user opted out using [optOut].
+  /// Call this once at every app start, before the first page view. OEWA gives you the [offerIdentifier] and the [baseUrl].
+  /// To change them while a session is running, call [terminateConsentFreeSession] first. iOS ignores the new values otherwise.
+  ///
+  /// OEWA requires an opt-out for this measurement too: call [terminateConsentFreeSession] and don't start the session again until the user allows it. The plugin does not remember that choice.
+  static Future<bool> initConsentFreeSession(
+    String offerIdentifier, {
+    required String baseUrl,
+  }) async {
+    final uri = Uri.tryParse(baseUrl);
+    if (uri == null ||
+        !(uri.isScheme('https') || uri.isScheme('http')) ||
+        uri.host.isEmpty) {
+      throw ArgumentError.value(baseUrl, 'baseUrl', 'must be an http(s) URL');
+    }
+
+    final res = await FlutterOewaPlatform.instance.initConsentFreeSession(
+      offerIdentifier,
+      baseUrl,
+    );
+    return _consentFreeSessionActive = res == 'true';
+  }
+
+  /// Terminates the consent-free session. The consent-based session is not affected.
+  static Future<bool> terminateConsentFreeSession() async {
+    _consentFreeSessionActive = false;
+
+    final res = await FlutterOewaPlatform.instance
+        .terminateConsentFreeSession();
+    return res == 'true';
+  }
+
   /// Terminates a session and stops tracking and sending events to the OEWA server.
   static Future<bool> terminateSession() async {
     final res = await FlutterOewaPlatform.instance.terminateSession();
@@ -91,10 +129,27 @@ class Oewa {
   ///
   /// You can pass any [event] that extends [OewaEvent] to this method. You can find all available predefined events in [./lib/src/event_types/]. You can also create your own events by extending [OewaEvent].
   /// If [privacyMode] is set to `true` (default) we are going to check the opt out status automatically. (set this to `false` if you don't need opt outs or you implement it yourself)
+  ///
+  /// If a consent-free session is running (see [initConsentFreeSession]), it gets every [OewaViewEvent.appeared] too, whatever the opt out status is. The returned value only describes the consent-based SDK.
   static Future<bool> logEvent(
     OewaEvent event, {
     bool? privacyMode = true,
   }) async {
+    if (_consentFreeSessionActive &&
+        event.identifier == 'view' &&
+        event.state == 'appeared') {
+      // Not awaited: a slow or failing consent-free SDK must not hold up the consent-based event.
+      unawaited(
+        FlutterOewaPlatform.instance
+            .logConsentFreePageView(event)
+            .then<void>(
+              (_) {},
+              onError: (Object e) =>
+                  debugPrint('Consent-free page view was not logged: $e'),
+            ),
+      );
+    }
+
     // if we want to check the opt in status, we check shared preferences for the opt in status
     if (privacyMode == true) {
       if (await getOptOutStatus()) {

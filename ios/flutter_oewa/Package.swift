@@ -19,6 +19,7 @@ let package = Package(
             name: "flutter_oewa",
             dependencies: [
                 "INFOnlineLibrary",
+                "IOMbLibrary",
                 .product(name: "FlutterFramework", package: "FlutterFramework")
             ],
             resources: [
@@ -28,6 +29,10 @@ let package = Package(
         .binaryTarget(
             name: "INFOnlineLibrary",
             path: "Frameworks/INFOnlineLibrary.xcframework"
+        ),
+        .binaryTarget(
+            name: "IOMbLibrary",
+            path: "Frameworks/IOMbLibrary.xcframework"
         )
     ]
 )

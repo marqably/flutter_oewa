@@ -1,0 +1,510 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.10 (swiftlang-5.10.0.13 clang-1500.3.9.4)
+// swift-module-flags: -target arm64-apple-ios12.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-bare-slash-regex -module-name IOMbLibrary
+import AVFoundation
+import AdSupport
+import AppTrackingTransparency
+import CommonCrypto
+import CoreTelephony
+import ExternalAccessory
+import Foundation
+import MediaPlayer
+import Network
+import Swift
+import SystemConfiguration
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import _System_Foundation
+@objc public enum IOMBViewEventType : Swift.UInt {
+  case appeared
+  case refreshed
+  case disappeared
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBViewEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBViewEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBViewEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBViewEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBViewEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBDeviceOrientationEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBDeviceOrientationEvent {
+  @objc convenience dynamic public init(category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBIAPEventType : Swift.UInt {
+  case started
+  case finished
+  case cancelled
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBIAPEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBIAPEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBIAPEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBIAPEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBIAPEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBCustomEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBCustomEvent {
+  @objc convenience dynamic public init(name: Swift.String)
+  @objc convenience dynamic public init(name: Swift.String, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(name: Swift.String, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBDebugLevel : Swift.Int {
+  case off = 0
+  case error = 1
+  case warning = 2
+  case info = 3
+  case trace = 4
+  case verbose = 5
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public enum IOMBGameEventType : Swift.UInt {
+  case action
+  case started
+  case finished
+  case won
+  case lost
+  case highscore
+  case achievement
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBGameEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBGameEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBGameEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBGameEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBGameEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@_hasMissingDesignatedInitializers @objc public class IOMBEvent : ObjectiveC.NSObject {
+  @objc override dynamic public var description: Swift.String {
+    @objc get
+  }
+  @objc deinit
+}
+@objc public enum IOMBSessionType : Swift.Int {
+  case iomb
+  case iomb_at
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc final public class IOMBSession : ObjectiveC.NSObject {
+  @objc final public class func defaultSession(for sessionType: IOMbLibrary.IOMBSessionType) -> IOMbLibrary.IOMBSession
+  @objc final public class func activeSessions() -> [IOMbLibrary.IOMBSession]
+  @objc public init(sessionType: IOMbLibrary.IOMBSessionType)
+  @objc final public func start(with configuration: IOMbLibrary.IOMBSessionConfiguration)
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBSession {
+  @objc final public func logEvent(_ event: IOMbLibrary.IOMBEvent)
+  @objc final public func terminateSession()
+}
+@objc extension IOMbLibrary.IOMBSession {
+  @objc final public var offerIdentifier: Swift.String? {
+    @objc get
+  }
+  @objc final public var hybridIdentifier: Swift.String? {
+    @objc get
+  }
+  @objc final public var customerData: Swift.String? {
+    @objc get
+  }
+  @objc final public var configuredBaseURL: Foundation.URL? {
+    @objc get
+  }
+  @objc final public var isActive: Swift.Bool {
+    @objc get
+  }
+  @objc public static var libraryVersion: Swift.String {
+    @objc get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBPushEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBPushEvent {
+  @objc convenience dynamic public init(category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBInternetConnectionEventType : Swift.UInt {
+  case established
+  case lost
+  case switchedInterface
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBInternetConnectionEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBInternetConnectionEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBInternetConnectionEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBInternetConnectionEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBInternetConnectionEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc extension WebKit.WKWebView {
+  @objc @_Concurrency.MainActor(unsafe) dynamic public func configureWebViewForIOMbHybridMeasure()
+  @objc @_Concurrency.MainActor(unsafe) dynamic public func configureWebViewForIOMbOEWAHybridMeasure()
+}
+@objc public enum IOMBAccessoryEventType : Swift.UInt {
+  case connected
+  case disconnected
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBAccessoryEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBAccessoryEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAccessoryEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAccessoryEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAccessoryEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBGestureEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBGestureEvent {
+  @objc convenience dynamic public init(category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBAdvertisementEventType : Swift.UInt {
+  case open
+  case close
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBAdvertisementEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBAdvertisementEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAdvertisementEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAdvertisementEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAdvertisementEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBUploadEventType : Swift.UInt {
+  case cancelled
+  case start
+  case succeeded
+  case failed
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBUploadEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBUploadEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBUploadEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBUploadEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBUploadEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBDocumentEventType : Swift.UInt {
+  case open
+  case edit
+  case close
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBDocumentEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBDocumentEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDocumentEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDocumentEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDocumentEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc @objcMembers final public class IOMBSessionConfiguration : ObjectiveC.NSObject {
+  @objc final public let offerIdentifier: Swift.String
+  @objc final public let hybridIdentifier: Swift.String?
+  @objc final public let customerData: Swift.String?
+  @objc final public let baseURL: Foundation.URL
+  @objc public init(offerIdentifier: Swift.String, hybridIdentifier: Swift.String? = nil, customerData: Swift.String? = nil, baseURL: Foundation.URL)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBWebViewEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBWebViewEvent {
+  @objc convenience dynamic public init(category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBHardwareButtonEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBHardwareButtonEvent {
+  @objc convenience dynamic public init(category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+public typealias ParameterDictionary = Swift.Dictionary<Swift.String, Swift.String>
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class IOMBWKWebView : WebKit.WKWebView {
+  @_Concurrency.MainActor(unsafe) @objc dynamic public init(frame: CoreFoundation.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreFoundation.CGRect, configuration: WebKit.WKWebViewConfiguration)
+  @objc deinit
+}
+@objc public enum IOMBApplicationEventType : Swift.UInt {
+  case start
+  case enterBackground
+  case enterForeground
+  case resignActive
+  case becomeActive
+  case terminate
+  case crashed
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBApplicationEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBApplicationEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBApplicationEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBApplicationEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBApplicationEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBVideoEventType : Swift.UInt {
+  case play
+  case pause
+  case stop
+  case next
+  case previous
+  case replay
+  case seekBack
+  case seekForward
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBVideoEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBVideoEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBVideoEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBVideoEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBVideoEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBDataEventType : Swift.UInt {
+  case cancelled
+  case refresh
+  case succeeded
+  case failed
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBDataEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBDataEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDataEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDataEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDataEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBDownloadEventType : Swift.UInt {
+  case cancelled
+  case start
+  case succeeded
+  case failed
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBDownloadEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBDownloadEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDownloadEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDownloadEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBDownloadEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBOpenAppEventType : Swift.UInt {
+  case maps
+  case other
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBOpenAppEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBOpenAppEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBOpenAppEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBOpenAppEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBOpenAppEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBAudioEventType : Swift.UInt {
+  case play
+  case pause
+  case stop
+  case next
+  case previous
+  case replay
+  case seekBack
+  case seekForward
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBAudioEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBAudioEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAudioEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAudioEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBAudioEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+@objc public enum IOMBBackgroundTaskEventType : Swift.UInt {
+  case start
+  case end
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBBackgroundTaskEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBBackgroundTaskEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBBackgroundTaskEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBBackgroundTaskEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBBackgroundTaskEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+public let IOMBLogDidUpdateNotification: Foundation.Notification.Name
+public func IOLDebugLog(sessionType: IOMbLibrary.IOMBSessionType? = nil, level: IOMbLibrary.IOMBDebugLevel, message: Swift.String)
+@_inheritsConvenienceInitializers @objc public class IOMBLogging : ObjectiveC.NSObject {
+  @objc public class func debugLogLevel() -> IOMbLibrary.IOMBDebugLevel
+  @objc public class func setDebugLogLevel(_ debugLogLevel: IOMbLibrary.IOMBDebugLevel)
+  @objc public class func clearLogs()
+  @objc public class func mostRecentLogs(withLimit limit: Swift.Int) -> [Swift.String]?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public enum IOMBLoginEventType : Swift.UInt {
+  case succeeded
+  case failed
+  case logout
+  public init?(rawValue: Swift.UInt)
+  public typealias RawValue = Swift.UInt
+  public var rawValue: Swift.UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc final public class IOMBLoginEvent : IOMbLibrary.IOMBEvent {
+  @objc deinit
+}
+@objc extension IOMbLibrary.IOMBLoginEvent {
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBLoginEventType)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBLoginEventType, category: Swift.String?, comment: Swift.String?)
+  @objc convenience dynamic public init(type: IOMbLibrary.IOMBLoginEventType, category: Swift.String? = nil, comment: Swift.String? = nil, parameter: IOMbLibrary.ParameterDictionary? = nil)
+}
+extension IOMbLibrary.IOMBViewEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBViewEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBViewEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBIAPEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBIAPEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBIAPEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBDebugLevel : Swift.Equatable {}
+extension IOMbLibrary.IOMBDebugLevel : Swift.Hashable {}
+extension IOMbLibrary.IOMBDebugLevel : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBGameEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBGameEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBGameEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBSessionType : Swift.Equatable {}
+extension IOMbLibrary.IOMBSessionType : Swift.Hashable {}
+extension IOMbLibrary.IOMBSessionType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBInternetConnectionEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBInternetConnectionEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBInternetConnectionEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBAccessoryEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBAccessoryEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBAccessoryEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBAdvertisementEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBAdvertisementEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBAdvertisementEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBUploadEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBUploadEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBUploadEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBDocumentEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBDocumentEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBDocumentEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBApplicationEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBApplicationEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBApplicationEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBVideoEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBVideoEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBVideoEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBDataEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBDataEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBDataEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBDownloadEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBDownloadEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBDownloadEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBOpenAppEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBOpenAppEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBOpenAppEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBAudioEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBAudioEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBAudioEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBBackgroundTaskEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBBackgroundTaskEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBBackgroundTaskEventType : Swift.RawRepresentable {}
+extension IOMbLibrary.IOMBLoginEventType : Swift.Equatable {}
+extension IOMbLibrary.IOMBLoginEventType : Swift.Hashable {}
+extension IOMbLibrary.IOMBLoginEventType : Swift.RawRepresentable {}

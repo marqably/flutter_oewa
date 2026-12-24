@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'flutter_oewa'
-  s.version          = '1.1.0'
+  s.version          = '1.2.0'
   s.summary          = 'A flutter package wrapper around the OEWA Android and iOS SDKs.'
   s.description      = <<-DESC
 A flutter package wrapper around the OEWA Android and iOS SDKs.
@@ -21,7 +21,7 @@ A flutter package wrapper around the OEWA Android and iOS SDKs.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
 
-  s.preserve_paths = 'flutter_oewa/Frameworks/INFOnlineLibrary.xcframework'
-  s.vendored_frameworks = 'flutter_oewa/Frameworks/INFOnlineLibrary.xcframework'
+  s.preserve_paths = 'flutter_oewa/Frameworks/*.xcframework'
+  s.vendored_frameworks = 'flutter_oewa/Frameworks/*.xcframework'
   s.resource_bundles = {'flutter_oewa_privacy' => ['flutter_oewa/Sources/flutter_oewa/PrivacyInfo.xcprivacy']}
 end

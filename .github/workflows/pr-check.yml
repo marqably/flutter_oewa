@@ -83,3 +83,10 @@ jobs:
       - name: Build example for the iOS simulator
         working-directory: example
         run: flutter build ios --simulator --debug
+      - name: Run the consent-free integration test
+        working-directory: example
+        run: |
+          udid=$(xcrun simctl list devices available --json |
+            jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$udid"
+          flutter test integration_test/consent_free_test.dart -d "$udid"
