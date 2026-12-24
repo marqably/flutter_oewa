@@ -1,3 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+
+  <application>
+    <!-- Copied from the manifest in iomb-library-1.1.2.aar. The consent-free SDK gets its context here. -->
+    <provider
+        android:name="de.infonline.lib.iomb.core.IOLInitProvider"
+        android:authorities="${applicationId}.IOLInitProvider"
+        android:enabled="true"
+        android:exported="false" />
+  </application>
 </manifest>

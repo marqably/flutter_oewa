@@ -1,5 +1,6 @@
 import Flutter
 import INFOnlineLibrary
+import IOMbLibrary
 import UIKit
 
 public class FlutterOewaPlugin: NSObject, FlutterPlugin {
@@ -103,13 +104,48 @@ public class FlutterOewaPlugin: NSObject, FlutterPlugin {
       IOLSession.defaultSession(for: .OEWA).logEvent(event)
       result("true")
 
+    case "initConsentFreeSession":
+      guard
+        let offerIdentifier = args?["offerIdentifier"] as? String,
+        let baseUrl = (args?["baseUrl"] as? String).flatMap(URL.init(string:))
+      else {
+        result(
+          FlutterError(
+            code: "INVALID_ARGUMENTS",
+            message: "Missing or invalid 'offerIdentifier' or 'baseUrl' argument.",
+            details: nil
+          )
+        )
+        return
+      }
+
+      IOMBSession.defaultSession(for: .iomb_at).start(
+        with: IOMBSessionConfiguration(offerIdentifier: offerIdentifier, baseURL: baseUrl)
+      )
+      result("true")
+
+    case "terminateConsentFreeSession":
+      IOMBSession.defaultSession(for: .iomb_at).terminateSession()
+      result("true")
+
+    case "logConsentFreePageView":
+      IOMBSession.defaultSession(for: .iomb_at).logEvent(
+        IOMBViewEvent(
+          type: .appeared,
+          category: args?["category"] as? String,
+          comment: args?["comment"] as? String
+        )
+      )
+      result("true")
+
     default:
       result(FlutterMethodNotImplemented)
     }
   }
 
-  /// Depending on the enable parameter, enables or disables debug logging.
+  /// Depending on the enable parameter, enables or disables debug logging of both SDKs.
   private func setDebugLevel(enable: Bool) {
     IOLLogging.setDebugLogLevel(enable ? .trace : .off)
+    IOMBLogging.setDebugLogLevel(enable ? .trace : .off)
   }
 }

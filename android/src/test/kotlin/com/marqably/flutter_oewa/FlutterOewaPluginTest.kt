@@ -7,6 +7,7 @@ import de.infonline.lib.IOLSession
 import de.infonline.lib.IOLSessionPrivacySetting
 import de.infonline.lib.IOLSessionType
 import de.infonline.lib.IOLViewEvent
+import de.infonline.lib.iomb.IOLDebug
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -174,6 +175,7 @@ internal class FlutterOewaPluginTest {
         session: FakeIOLSession = FakeIOLSession(),
         isDebugBuild: Boolean = true,
         debugModeCalls: MutableList<Boolean> = mutableListOf(),
+        consentFreeCalls: MutableList<String> = mutableListOf(),
     ): AttachedPlugin {
         val context = ContextWrapper(null)
         val messenger = FakeBinaryMessenger()
@@ -182,6 +184,11 @@ internal class FlutterOewaPluginTest {
             sessionProvider = { session },
             setDebugModeEnabledHandler = { enabled -> debugModeCalls.add(enabled) },
             isDebugBuild = isDebugBuild,
+            startConsentFreeSession = { offerIdentifier, baseUrl ->
+                consentFreeCalls.add("start $offerIdentifier $baseUrl");
+                { category, comment -> consentFreeCalls.add("page view $category $comment") }
+            },
+            terminateConsentFreeSession = { consentFreeCalls.add("terminate") },
         )
         plugin.attach(context, messenger)
         return AttachedPlugin(plugin, context, messenger)
@@ -332,11 +339,13 @@ internal class FlutterOewaPluginTest {
             plugin.onMethodCall(MethodCall("setDebugModeEnabled", mapOf("enable" to true)), enableResult)
             assertEquals("true", enableResult.successValue)
             assertTrue(IOLSession.isDebugModeEnabled())
+            assertTrue(IOLDebug.debugMode)
 
             val disableResult = RecordingResult()
             plugin.onMethodCall(MethodCall("setDebugModeEnabled", mapOf("enable" to false)), disableResult)
             assertEquals("true", disableResult.successValue)
             assertFalse(IOLSession.isDebugModeEnabled())
+            assertFalse(IOLDebug.debugMode)
 
             val defaultResult = RecordingResult()
             plugin.onMethodCall(MethodCall("setDebugModeEnabled", null), defaultResult)
@@ -411,6 +420,69 @@ internal class FlutterOewaPluginTest {
         assertEquals("INVALID_ARGUMENTS", result.errorCode)
         assertNull(result.errorDetails)
         assertTrue(session.loggedEvents.isEmpty())
+    }
+
+    @Test
+    fun consentFreeSession_startsLogsAndTerminatesWithoutTouchingIOLSession() {
+        val session = FakeIOLSession()
+        val calls = mutableListOf<String>()
+        val plugin = createAttachedPlugin(session = session, consentFreeCalls = calls).plugin
+
+        fun invoke(method: String, arguments: Any? = null): Any? {
+            val result = RecordingResult()
+            plugin.onMethodCall(MethodCall(method, arguments), result)
+            assertTrue(result.successCalled, method)
+            return result.successValue
+        }
+        val pageView = mapOf("category" to "article", "comment" to null)
+
+        // Without a session there is nothing to log to.
+        assertEquals("", invoke("logConsentFreePageView", pageView))
+
+        val initArguments = mapOf("offerIdentifier" to "at_test_offer", "baseUrl" to "https://data.example.com")
+        assertEquals("true", invoke("initConsentFreeSession", initArguments))
+        assertEquals("true", invoke("logConsentFreePageView", pageView))
+        assertEquals("true", invoke("terminateConsentFreeSession"))
+        assertEquals("", invoke("logConsentFreePageView", pageView))
+
+        assertEquals(
+            listOf("start at_test_offer https://data.example.com", "page view article null", "terminate"),
+            calls,
+        )
+        assertEquals(0, session.initCallCount)
+        assertEquals(0, session.terminateSessionCallCount)
+        assertTrue(session.loggedEvents.isEmpty())
+    }
+
+    @Test
+    fun terminateSession_keepsConsentFreeSession() {
+        val calls = mutableListOf<String>()
+        val plugin = createAttachedPlugin(consentFreeCalls = calls).plugin
+        val initArguments = mapOf("offerIdentifier" to "at_test_offer", "baseUrl" to "https://data.example.com")
+        plugin.onMethodCall(MethodCall("initConsentFreeSession", initArguments), RecordingResult())
+        calls.clear()
+
+        plugin.onMethodCall(MethodCall("terminateSession", null), RecordingResult())
+        plugin.onMethodCall(
+            MethodCall("logConsentFreePageView", mapOf("category" to "article", "comment" to "c")),
+            RecordingResult(),
+        )
+
+        assertEquals(listOf("page view article c"), calls)
+    }
+
+    @Test
+    fun initConsentFreeSession_returnsErrorWhenArgumentMissing() {
+        val calls = mutableListOf<String>()
+        val plugin = createAttachedPlugin(consentFreeCalls = calls).plugin
+
+        for (arguments in listOf(mapOf("offerIdentifier" to "at_test_offer"), mapOf("baseUrl" to "https://x.at"))) {
+            val result = RecordingResult()
+            plugin.onMethodCall(MethodCall("initConsentFreeSession", arguments), result)
+            assertFalse(result.successCalled)
+            assertEquals("INVALID_ARGUMENTS", result.errorCode)
+        }
+        assertTrue(calls.isEmpty())
     }
 
     @Test

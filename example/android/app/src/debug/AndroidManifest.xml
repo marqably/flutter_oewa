@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- integration_test/consent_free_test.dart reads the SDK's requests from a local HTTP server. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

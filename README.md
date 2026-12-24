@@ -24,7 +24,7 @@ Add the package to your pubspec.yaml file:
 
 ```yaml
 dependencies:
-  flutter_oewa: ^1.1.0
+  flutter_oewa: ^1.2.0
 ```
 
 ### Requirements
@@ -33,7 +33,7 @@ dependencies:
 * Android `minSdk` 24 or higher
 * iOS 13.0 or higher. The plugin works with both CocoaPods and Swift Package Manager.
 
-The OEWA Android and iOS SDKs are bundled with the plugin, so your app needs no extra repositories or build settings.
+The OEWA Android and iOS SDKs are bundled with the plugin, so your app needs no extra repositories or build settings. The only exception is [consent-free tracking](#consent-free-tracking) on Android versions below 8.0.
 
 ### General concept
 
@@ -214,6 +214,48 @@ import 'package:flutter_oewa/flutter_oewa.dart';
 ...
 
 Oewa.startSession(String offerIdentifier);
+```
+
+## Consent-free tracking
+
+OEWA has a second SDK that counts page impressions without the user's consent. According to OEWA it neither stores nor reads anything on the device. It runs next to the consent-based SDK and needs its own session. You get the `offerIdentifier` and the `baseUrl` from OEWA.
+
+```dart
+// Once at every app start, before the first page view
+await Oewa.initConsentFreeSession(offerIdentifier, baseUrl: 'https://...');
+
+// Unchanged. This now reaches both SDKs, with the same category.
+Oewa.logEvent(OewaViewEvent.appeared(category: 'article'));
+```
+
+| User's choice           | Consent-based SDK | Consent-free SDK |
+| ----------------------- | ----------------- | ---------------- |
+| Opted in                | sends             | sends            |
+| `Oewa.optOut()`         | nothing           | sends            |
+
+* Only `OewaViewEvent.appeared` is sent, with its `category` and `comment`. Other events and `customParams` are not.
+* The return value of `logEvent` only describes the consent-based SDK.
+* OEWA requires a `category` for every page view: at most 255 characters, only `a-z`, `A-Z`, `0-9`, `,`, `-`, `_` and `/`. The plugin does not check this.
+* OEWA only counts page views that the user caused. Don't log automatic reloads.
+
+OEWA requires that users can switch this measurement off and on again. Call `terminateConsentFreeSession` to stop it and `initConsentFreeSession` to start it again. Also terminate it before you start it with other values, because iOS ignores them while a session is running. The plugin does not remember the choice, so save it in your app and don't start the session while it is switched off.
+
+```dart
+await Oewa.terminateConsentFreeSession();
+```
+
+On Android, the SDK needs [core library desugaring](https://developer.android.com/studio/write/java8-support#library-desugaring) if your `minSdk` is below 26, because it uses `java.time`. Add this to `android/app/build.gradle.kts`:
+
+```kotlin
+android {
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+}
 ```
 
 ## GDPR compliant implementation
